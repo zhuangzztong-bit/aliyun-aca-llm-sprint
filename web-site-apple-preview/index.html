@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="apple-store" data-motion="spring-refined">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbfbfd" />
+  <title>阿里云 ACA 大模型工程师认证研习站 · V2.4.2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D1D1F'/%3E%3Cpath d='M18 44L32 18L46 44' fill='none' stroke='%23FFFFFF' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='40' r='3.5' fill='%230071E3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="cursorTrailCanvas" class="cursor-trail-canvas" aria-hidden="true"></canvas>
+  <div class="reading-progress-track" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
+
+  <!-- 顶部 Apple 磨砂悬浮导航 -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="返回学习总览">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5.5 17.5L12 5.5L18.5 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="12" cy="15.5" r="1.8" fill="#0071E3" />
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <div class="brand-name">阿里云 ACA 大模型研习站</div>
+          <div class="brand-sub">V2.4.2 · 235 道精析题库</div>
+        </div>
+      </div>
+
+      <!-- Apple Segmented Control 主导航 -->
+      <nav class="desktop-nav" id="desktopNav" aria-label="主导航">
+        <span class="nav-thumb" id="navThumb" aria-hidden="true"></span>
+        <button class="nav-pill active" data-tab="guide" type="button">学习总览</button>
+        <button class="nav-pill" data-tab="handbook" type="button">通关宝典</button>
+        <button class="nav-pill" data-tab="exam" type="button">全真模考</button>
+        <button class="nav-pill" data-tab="downloads" type="button">资料归档</button>
+      </nav>
+
+      <div class="header-right">
+        <button id="openCmdBtn" class="cmd-trigger m-press" type="button" aria-label="全局检索讲义与真题">
+          <svg class="cmd-icon" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
+            <path d="M13.8 13.8L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>速查考点</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button id="headerWrongBtn" class="pill-stat m-press" type="button" title="点击进入错题专练">
+          <span>错题本</span>
+          <span id="headerWrongCount" class="pill-stat-num">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 手机端磨砂底部导航 -->
+  <nav class="mobile-tabbar" aria-label="手机端快捷导航">
+    <button class="tab-item active" data-tab="guide" type="button">总览</button>
+    <button class="tab-item" data-tab="handbook" type="button">宝典</button>
+    <button class="tab-item" data-tab="exam" type="button">模考</button>
+    <button class="tab-item" data-tab="downloads" type="button">归档</button>
+  </nav>
+
+  <main class="app-main">
+    <!-- TAB 01: 学习总览 -->
+    <section id="view-guide" class="view-pane active" aria-label="认证考纲总览与完整学习路径">
+      <div class="apple-hero">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-pill">阿里云 ACA 大模型工程师</span>
+          <span class="eyebrow-meta">考纲 V2.4.2 · 11 课时体系 · 235 道精析题库</span>
+        </div>
+        <h1 class="hero-title">系统掌握大模型应用架构，<span class="hero-title-accent">从零基础到稳健通关。</span></h1>
+        <p class="hero-desc">按 4 阶段完整学习路径循序渐进，涵盖 11 课时大白话讲义、百炼平台动手实践建议与 235 道精析真题，扎实吃透 RAG、提示词、微调、Agent 与安全合规。</p>
+
+        <div class="hero-actions">
+          <button class="btn-primary m-press" type="button" data-jump-tab="exam">进入全真刷题工作台 <span class="m-arrow" aria-hidden="true">→</span></button>
+          <button class="btn-secondary m-press" type="button" data-jump-tab="handbook">精读 11 课时通关宝典</button>
+        </div>
+
+        <button id="heroCmdBtn" class="hero-spotlight-bar m-press" type="button">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
+            <path d="M13.8 13.8L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>按 Ctrl / ⌘ + K，跨 11 课时讲义与 235 道真题即时检索任意考点</span>
+          <kbd>⌘K</kbd>
+        </button>
+      </div>
+
+      <!-- Apple Bento 四格实时进度矩阵 -->
+      <div class="bento-metrics" id="heroMetrics" aria-label="实时备考进度矩阵">
+        <div class="bm-cell">
+          <div class="bm-top">
+            <span class="bm-tag">真题全集</span>
+            <span class="bm-dot dot-blue" aria-hidden="true"></span>
+          </div>
+          <div class="bm-num" id="hmTotal">235</div>
+          <div class="bm-foot">
+            <div class="bm-lbl">去重精析题库</div>
+            <div class="bm-sub">4 套 50 题标准卷 + 1 套 35 题补漏卷</div>
+          </div>
+        </div>
+
+        <div class="bm-cell">
+          <div class="bm-top">
+            <span class="bm-tag">备考进度</span>
+            <span class="bm-dot dot-ink" aria-hidden="true"></span>
+          </div>
+          <div class="bm-num" id="hmDone">0</div>
+          <div class="bm-foot">
+            <div class="bm-lbl">累计已作答题目</div>
+            <div class="bm-sub" id="hmDonePct">总覆盖率 0%</div>
+          </div>
+        </div>
+
+        <div class="bm-cell is-interactive" id="hmWrongCell" role="button" tabindex="0" title="点击进入错题专项训练">
+          <div class="bm-top">
+            <span class="bm-tag">错题追踪</span>
+            <span class="bm-dot dot-red" aria-hidden="true"></span>
+          </div>
+          <div class="bm-num hm-warn" id="hmWrong">0</div>
+          <div class="bm-foot">
+            <div class="bm-lbl">待灭错题本</div>
+            <div class="bm-sub" id="hmWrongHint">零错题积压 · 点击前往模考 →</div>
+          </div>
+        </div>
+
+        <div class="bm-cell">
+          <div class="bm-top">
+            <span class="bm-tag">模考达标</span>
+            <span class="bm-dot dot-green" aria-hidden="true"></span>
+          </div>
+          <div class="bm-num hm-ok" id="hmPassed">0/5</div>
+          <div class="bm-foot">
+            <div class="bm-lbl">达标通关套卷</div>
+            <div class="bm-sub">交卷得分 ≥ 80% 计入通关</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 六大模块掌握度面板 -->
+      <section class="apple-panel syllabus-board" aria-label="官方考纲六大模块目录">
+        <div class="panel-header">
+          <div>
+            <span class="panel-kicker">考纲权重与掌握度</span>
+            <h2>六大核心模块实时进度</h2>
+          </div>
+          <span class="panel-note">一键直达 11 课时讲义与对应专项真题</span>
+        </div>
+        <div id="syllabusRows" class="syllabus-rows"></div>
+      </section>
+
+      <!-- 完整学习路径正文与悬浮目录 -->
+      <div class="editorial-grid">
+        <aside class="toc-sidebar guide-toc" aria-label="完整学习路径目录">
+          <div class="toc-head">
+            <div>
+              <span class="panel-kicker">LEARNING PATH</span>
+              <div class="toc-head-title">完整学习路径</div>
+            </div>
+          </div>
+          <nav id="guideTocList" class="toc-list"></nav>
+        </aside>
+        <div class="reader-column">
+          <article id="guideArticle" class="doc-card prose"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 02: 通关宝典 -->
+    <section id="view-handbook" class="view-pane" aria-label="零基础大白话通关宝典">
+      <div class="handbook-toolbar">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
+            <path d="M13.8 13.8L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input id="hbSearchInput" type="search" placeholder="检索讲义关键词：谄媚、RAG、LoRA、MCP、Skill、RIDE..." autocomplete="off" />
+          <div id="hbSearchNav" class="search-hit-nav" hidden>
+            <span id="hbHitCounter" class="hit-counter">0/0</span>
+            <button id="hbPrevHit" type="button" class="hit-step-btn" title="上一处匹配">↑</button>
+            <button id="hbNextHit" type="button" class="hit-step-btn" title="下一处匹配">↓</button>
+          </div>
+          <button id="hbSearchClear" type="button" class="btn-ghost btn-xs" hidden>清除</button>
+        </div>
+        <button id="hbTocToggle" type="button" class="btn-secondary btn-sm mobile-only">章节目录</button>
+      </div>
+      <div id="hbSearchMeta" class="search-meta" hidden></div>
+
+      <div class="handbook-grid">
+        <aside class="toc-sidebar" id="hbTocSidebar" aria-label="宝典章节目录">
+          <div class="toc-head">
+            <div>
+              <span class="panel-kicker">HANDBOOK</span>
+              <div class="toc-head-title">11 课时精讲目录</div>
+            </div>
+            <button id="hbTocClose" type="button" class="btn-ghost btn-xs mobile-only">收起</button>
+          </div>
+          <nav id="hbTocList" class="toc-list"></nav>
+        </aside>
+
+        <div class="reader-column">
+          <article id="handbookArticle" class="doc-card prose"></article>
+          <footer class="reader-footer-nav" aria-label="章节顺序翻页">
+            <button id="hbPrevChapterBtn" type="button" class="btn-secondary btn-sm m-press">← 上一章节</button>
+            <span id="hbCurrentChapterLabel" class="reader-pos-meta">按章节精读后可一键进入真题检验</span>
+            <button id="hbNextChapterBtn" type="button" class="btn-dark btn-sm m-press">下一章节 <span class="m-arrow" aria-hidden="true">→</span></button>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 03: 全真模考 -->
+    <section id="view-exam" class="view-pane" aria-label="全真模拟考试与刷题工作台">
+      <div class="exam-top-card">
+        <div class="paper-tabs" id="paperTabs" role="tablist" aria-label="选择试卷"></div>
+
+        <div class="exam-controls-row">
+          <div class="exam-left-tools">
+            <div class="mode-switch" id="modeSwitch" role="group" aria-label="练习模式">
+              <span class="mode-thumb" id="modeThumb" aria-hidden="true"></span>
+              <button type="button" class="mode-chip active" data-exam-mode="exam">计时模考</button>
+              <button type="button" class="mode-chip" data-exam-mode="study">背题精练</button>
+              <button type="button" class="mode-chip" data-exam-mode="review">全卷精析</button>
+            </div>
+
+            <select id="moduleFilterSelect" class="module-select" aria-label="按考纲模块筛选题目">
+              <option value="ALL">全部六大考纲模块</option>
+              <option value="大模型概念">MOD 01 · 大模型概念 (18%)</option>
+              <option value="提示词工程">MOD 02 · 提示词工程 (20%)</option>
+              <option value="增强大模型应用的能力">MOD 03 · 增强应用能力 RAG (22%)</option>
+              <option value="大模型微调">MOD 04 · 大模型微调 (12%)</option>
+              <option value="大模型 Agent">MOD 05 · 大模型 Agent (16%)</option>
+              <option value="大模型安全合规">MOD 06 · 大模型安全合规 (12%)</option>
+            </select>
+          </div>
+
+          <div class="exam-right-tools">
+            <span id="timerDisplay" class="timer-pill">60:00</span>
+            <button id="submitExamBtn" type="button" class="btn-primary btn-sm m-press">交卷批改</button>
+            <button id="resetExamBtn" type="button" class="btn-secondary btn-sm m-press">重做本卷</button>
+
+            <div id="inlineConfirmBar" class="inline-confirm-bar" hidden>
+              <span id="inlineConfirmMsg" class="confirm-msg"></span>
+              <button id="inlineConfirmYes" type="button" class="btn-primary btn-xs m-press">确认</button>
+              <button id="inlineConfirmNo" type="button" class="btn-ghost btn-xs">取消</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-sub-bar">
+          <div id="paperSubtitle" class="paper-sub-note"></div>
+          <div id="activeFilterBanner" class="active-filter-banner" hidden>
+            <span id="activeFilterText"></span>
+            <button id="clearFilterBtn" type="button" class="btn-link-inline">恢复全卷</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="scoreBanner" class="score-banner" hidden>
+        <div>
+          <div id="scoreHeading" class="score-heading"></div>
+          <div id="scoreSub" class="score-sub"></div>
+        </div>
+        <div id="scoreValue" class="score-value">0 分</div>
+      </div>
+
+      <!-- 单题工作台视图 -->
+      <div id="singleExamView" class="exam-layout">
+        <div id="questionCard" class="question-card" data-qtype="single">
+          <div class="q-progress-track" aria-hidden="true"><div id="examProgressFill" class="q-progress-fill"></div></div>
+
+          <div class="q-meta-bar">
+            <div class="q-tags">
+              <span id="qIdxTag" class="badge badge-idx"></span>
+              <span id="qTypeTag" class="badge"></span>
+              <span id="qModTag" class="badge"></span>
+              <span id="qSrcTag" class="badge badge-warm"></span>
+            </div>
+            <button id="jumpHandbookFromQ" type="button" class="btn-link-mono" title="打开通关宝典对应模块章节">查阅对应讲义 ↗</button>
+          </div>
+
+          <h2 id="qStem" class="q-stem"></h2>
+          <div id="optContainer" class="opt-stack"></div>
+
+          <div id="expPanel" class="exp-panel" hidden>
+            <div id="expAnswerLine" class="exp-answer-line"></div>
+            <p id="expBody" class="exp-body"></p>
+          </div>
+
+          <div class="desktop-q-actions">
+            <div class="btn-group">
+              <button id="prevQBtn" type="button" class="btn-secondary m-press">← 上一题</button>
+              <button id="nextQBtn" type="button" class="btn-dark m-press">下一题 <span class="m-arrow" aria-hidden="true">→</span></button>
+              <button id="flagQBtn" type="button" class="btn-secondary m-press">标记存疑</button>
+            </div>
+            <button id="revealQBtn" type="button" class="btn-ghost m-press">查看 / 隐藏本题解析</button>
+          </div>
+
+          <div class="kbd-hint" aria-hidden="true">
+            快捷键：<kbd>A</kbd>–<kbd>D</kbd> 选答案 · <kbd>←</kbd> <kbd>→</kbd> 切题 · <kbd>Space</kbd> 解析 · <kbd>F</kbd> 存疑 · <kbd>⌘K</kbd> 速查
+          </div>
+        </div>
+
+        <aside class="sheet-sidebar" id="sheetSidebar" aria-label="答题矩阵">
+          <div class="sheet-head">
+            <div class="sheet-head-title">答题卡</div>
+            <button id="sheetCloseBtn" type="button" class="btn-ghost btn-xs mobile-only">收起</button>
+          </div>
+
+          <div class="sheet-stats">
+            <div class="stat-box"><div id="stAns" class="stat-num">0/50</div><div class="stat-lbl">本卷已答</div></div>
+            <div class="stat-box"><div id="stFlag" class="stat-num">0</div><div class="stat-lbl">存疑标记</div></div>
+            <div class="stat-box"><div id="stWrong" class="stat-num">0</div><div class="stat-lbl">累计错题</div></div>
+          </div>
+
+          <div class="sheet-filter-row">
+            <button id="onlyWrongBtn" type="button" class="btn-secondary btn-sm m-press" style="flex:1">只看错题</button>
+            <button id="clearWrongBtn" type="button" class="btn-ghost btn-sm">清空错题</button>
+          </div>
+
+          <div class="sheet-legend">
+            <span><i class="dot dot-ans"></i>已答</span>
+            <span><i class="dot dot-ok"></i>正确</span>
+            <span><i class="dot dot-err"></i>错误</span>
+            <span><i class="dot dot-flag"></i>存疑</span>
+          </div>
+
+          <div id="sheetGrid" class="sheet-grid"></div>
+        </aside>
+      </div>
+
+      <!-- 全卷精析视图 -->
+      <div id="fullReviewView" class="review-wrap" hidden>
+        <div class="review-toolbar">
+          <label class="toggle-label">
+            <input type="checkbox" id="reviewShowAnsToggle" checked />
+            <span>显示标准答案与大白话精析</span>
+          </label>
+          <button id="reviewOnlyWrongBtn" type="button" class="btn-secondary btn-sm m-press">仅看错题本题目</button>
+        </div>
+        <div id="reviewKeyCard" class="key-card"></div>
+        <div id="reviewQuestionsList" class="review-list"></div>
+      </div>
+
+      <!-- 手机端底部操作栏 -->
+      <div id="mobileExamBar" class="mobile-exam-bar" hidden>
+        <button id="mPrevBtn" type="button" class="m-bar-btn">上一题</button>
+        <button id="mFlagBtn" type="button" class="m-bar-btn">存疑</button>
+        <button id="mRevealBtn" type="button" class="m-bar-btn">解析</button>
+        <button id="mSheetBtn" type="button" class="m-bar-btn">题卡 <span id="mProgressTxt">1/50</span></button>
+        <button id="mNextBtn" type="button" class="m-bar-btn m-bar-primary">下一题</button>
+      </div>
+    </section>
+
+    <!-- TAB 04: 资料归档 -->
+    <section id="view-downloads" class="view-pane" aria-label="原始资料归档与官方考纲映射">
+      <div class="archive-section">
+        <div class="archive-header">
+          <span class="panel-kicker">OFFLINE ARCHIVE</span>
+          <h2>离线资料归档与考纲权重矩阵</h2>
+          <p>所有文件均由本地站点直接提供，电脑与手机均可一键保存离线复习；下方表格支持按考纲模块直达讲义与专项训练。</p>
+        </div>
+
+        <div id="downloadsList" class="download-grid"></div>
+
+        <section class="apple-panel table-panel">
+          <div class="panel-header">
+            <div>
+              <span class="panel-kicker">SYLLABUS V2.4.2</span>
+              <h2>官方 11 课时与考纲分值对照表</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="apple-table">
+              <thead>
+                <tr>
+                  <th>模块代号</th>
+                  <th>认证模块名称</th>
+                  <th>考纲权重</th>
+                  <th>50 题卷分布</th>
+                  <th>对应课时</th>
+                  <th>快捷直达</th>
+                </tr>
+              </thead>
+              <tbody id="syllabusWeightTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Spotlight 风格全局 ⌘K 检索弹窗 -->
+  <dialog id="cmdDialog" class="cmd-dialog" aria-label="全局考点与真题速查">
+    <div class="cmd-head">
+      <svg class="cmd-search-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
+        <path d="M13.8 13.8L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <input id="cmdInput" type="search" placeholder="搜索考点、术语或真题关键词（如：幻觉、谄媚、LoRA、MCP、RIDE）..." autocomplete="off" />
+      <button id="cmdCloseBtn" type="button" class="btn-ghost btn-xs">ESC</button>
+    </div>
+    <div class="cmd-quick-tags" id="cmdQuickTags">
+      <span class="cmd-hot-label">热门</span>
+      <button type="button" class="cmd-chip" data-cmd-kw="谄媚">谄媚偏差</button>
+      <button type="button" class="cmd-chip" data-cmd-kw="五步归因">RAG 五步归因</button>
+      <button type="button" class="cmd-chip" data-cmd-kw="LoRA">LoRA 微调</button>
+      <button type="button" class="cmd-chip" data-cmd-kw="MCP">MCP 协议</button>
+      <button type="button" class="cmd-chip" data-cmd-kw="Skill">Agent Skill</button>
+      <button type="button" class="cmd-chip" data-cmd-kw="RIDE">RIDE 方法论</button>
+    </div>
+    <div id="cmdResults" class="cmd-results"></div>
+  </dialog>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

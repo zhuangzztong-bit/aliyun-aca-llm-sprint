@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "course_url": "https://edu.aliyun.com/course/3126500/",
+    "certification_url": "https://edu.aliyun.com/certification/aca13",
+    "syllabus_version": "V2.4 / 课程更新至 V2.4.2",
+    "exam_structure": {
+      "total_questions": 50,
+      "single_choice": 35,
+      "multiple_choice": 15,
+      "points_per_question": 2,
+      "total_score": 100,
+      "pass_score": 80,
+      "duration_minutes": 60
+    },
+    "topic_weights": {
+      "大模型概念": "18%",
+      "提示词工程": "20%",
+      "增强大模型应用的能力": "22%",
+      "大模型微调": "12%",
+      "大模型Agent": "16%",
+      "大模型安全合规": "12%"
+    },
+    "mock_exam_status": "根据用户指示跳过：官网模拟自测入口 https://edu.aliyun.com/clouder/exam/intro/1106 在点击进入后跳转 https://edu.aliyun.com/clouder/exam/verify/1106 强制要求上传身份证人像面及开启摄像头人脸识别，故未自动进入，仅提取到课时1官方随堂小测验原题及公开渠道检索真题作为校准参考。"
+  },
+  "official_lesson_questions": [
+    {
+      "id": "OFFICIAL-L1-Q1",
+      "source": "[官网课程随堂原题]",
+      "lesson": "课时1：认识大模型",
+      "type": "single",
+      "module": "大模型概念",
+      "stem": "下面哪句话最准确地描述了大模型和 Agent 的关系？",
+      "options": {
+        "A": "Agent 是大模型的一种参数规模",
+        "B": "大模型负责理解和生成，Agent 在此基础上接入工具、记忆和流程来完成任务",
+        "C": "大模型只能处理文字，Agent 只能处理图片",
+        "D": "Agent 会取代大模型，独立完成理解、生成和工具调用"
+      },
+      "answer": "B",
+      "official_explanation": "A错误，参数规模描述的是模型大小，不是Agent。B正确，大模型提供理解、生成和推理能力，Agent在此基础上接入工具、记忆和执行流程，让AI从回答问题走向完成任务。C错误，大模型支持多模态，Agent也不止处理图片。D错误，大多数Agent的核心仍然是大模型。"
+    }
+  ],
+  "public_reference_notes": "同步通过 search_web 检索核对了公开社区流传的阿里云 ACA 高频题型（大模型训练三阶段顺序、LoRA降显存原理、RAG vs 微调选型、Prompt四要素、CoT、Batch API、Ragas/Hit Rate评估、安全输入输出防护等），并与官网 V2.4.2 最新讲义正文交叉核准。"
+}
